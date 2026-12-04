@@ -181,7 +181,7 @@ Your Score: Fewer points than someone who ranked Queen C first
 
 ### Q: What if two people picked the same #1 queen?
 
-**A:** They both get the same points for that position. If that queen turns out to be correct, they tie. This can incentivize creative, contrarian picks!
+**A:** They both get the same points for that position. If that queen turns out to be correct, they tie.
 
 ---
 
@@ -196,8 +196,6 @@ At the end of the season, the tracker provides:
    - Actual Winner: Which queen had the most wins
    - Accuracy: How close your ranking was to the actual outcome
 4. **Visualizations:** Summary showing all participants' predictions vs. actual results
-
-The person with the highest score wins the season!
 
 ---
 
@@ -245,18 +243,11 @@ This ensures the system is robust and transparent — you can always trace back 
 
 ### Strategy Considerations
 
-1. **Consider Track Record:** Who has consistently been in the top?
-2. **Think Long-term:** Who might be production's favorite for a potential crown?
+1. **Consider Track Record:** Who do you think will consistently be in the top?
+2. **Think Long-term:** Who might be production's favorite for a potential crown/lots of wins?
 3. **Assess Chemistry:** Does this person have strong storyline positioning?
 4. **Look at Age/Tenure:** Is this someone's first time or a returning queen?
 5. **Trust Your Gut:** You're making a season-long prediction, not a weekly guess
-
-### Common Voting Mistakes
-
-- **Overthinking:** Don't second-guess your initial instincts
-- **Recency Bias:** Don't rank someone first because they won week 1 (pacing matters!)
-- **Popularity vs. Actual:** Don't confuse fan favorite with likely winner
-- **Ignoring Production:** Consider editing and storyline hints
 
 ---
 
