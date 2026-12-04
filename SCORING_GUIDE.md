@@ -32,14 +32,6 @@ Rank | Participant: Alice
 
 This ranking is submitted once and stays relatively stable. The only change occurs when queens are eliminated.
 
-#### What "Most Wins" Means
-
-You can interpret your ranking in two ways:
-- **Wins-Based:** Which queen will have the most challenge wins by the end?
-- **Victory-Based:** Which queen will actually win the entire season?
-
-Both are valid interpretations. Your group should agree on which approach makes sense for your league.
-
 #### Elimination and Ranking Preservation
 
 As each episode airs and queens are eliminated, they are **removed from your ranking**, but the **order of remaining queens is preserved**.
@@ -72,23 +64,16 @@ Rank | Participant: Alice
 The relative order never changes — Queen A remains at #1, Queen B at #2, etc. Eliminated queens are simply removed from view.
 
 
-## Base Scoring System
-
-### Standard Point Values
-
-| Placement | Scenario | Points |
-|---|---|---|
-| **1st in Your Ranking** | Queen in position #1 had the most wins/won | 10 points |
-| **2nd in Your Ranking** | Queen in position #2 had the most wins/won | 7 points |
-| **3rd in Your Ranking** | Queen in position #3 had the most wins/won | 5 points |
-| **4th in Your Ranking** | Queen in position #4 had the most wins/won | 3 points |
-| **5th+ in Your Ranking** | Queen in position #5+ had the most wins/won | 1 point |
-
-**Note:** Point values may vary depending on your group's configuration. The key concept is that having the correct queen in a higher ranking position earns more points.
-
----
-
 ## Understanding the System
+
+SCORING_CONFIG <- list(
+  loser_eliminated = 3,       # Points for correctly predicting eliminated queen
+  loser_non_double_save = 3,  # Points for predicting queen in bottom (normal)
+  loser_double_save = 1,      # Points for predicting queen in bottom (double save)
+  winner = 2,                 # Points for correctly predicting winner
+  bottom_placement = 1,       # Points for other queens in bottom
+  top_placement = 1           # Points for other queens in top
+)
 
 ### Why This System Works
 
