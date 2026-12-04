@@ -18,11 +18,11 @@ calculateNewScores = function(currentData, currentScores, tops, bottoms, isThere
   
   
   ##Award points for winner
-  predictedEpisodeWinners = currentData[,3]
+  predictedEpisodeWinners = currentData[,2]
   if(isThereATie==TRUE){
     tracker = c(rep(0,nrow(currentData)))
     for(i in 1:howManyPeopleTied){
-      for(j in 3:(3+howManyPeopleTied-1)){
+      for(j in 2:(2+howManyPeopleTied-1)){
         which(tops[i] ==  currentData[,j])
         tracker[which(tops[i] ==  currentData[,j])] = tracker[which(tops[i] ==  currentData[,j])]+1
       }
@@ -57,7 +57,7 @@ calculateNewScores = function(currentData, currentScores, tops, bottoms, isThere
   currentScores [which(predictedEpisodeWinners %in% tops[2:length(tops)])] = currentScores [which(predictedEpisodeWinners %in% tops[2:length(tops)])] + 1
   # TODO check whether above line is necessary
   for(i in 2:length(tops)){
-    topCandidate = currentData[,2+i]
+    topCandidate = currentData[,1+i]
     currentScores [which(topCandidate %in% tops)] = currentScores [which(topCandidate %in% tops)] + 1
   }
   return(currentScores)
@@ -89,7 +89,7 @@ wk1Scores = c(wk1Scores, 2.75) #Jimi gets average for late join
 
 darkcols <- brewer.pal(nrow(data), "Paired")
 x = barplot(newScores,ylab="Score",xaxt="n", las=2, col=darkcols)
-text(cex=1, x=x, y=-0.8, c(currentData[,2],"Jimi"), xpd=TRUE, srt=90)
+text(cex=1, x=x, y=-0.8, c(currentData[,1],"Jimi"), xpd=TRUE, srt=90)
 
 ##########
 ##Week 2##
@@ -113,9 +113,9 @@ wk2Scores = c(wk2Scores,1.583333)
 darkcols <- brewer.pal(nrow(data)*2, "Paired")
 # table(wk1Scores,wk2Scores)
 scoreTable = rbind(wk1Scores, wk2Scores)
-colnames(scoreTable) = currentData[,2]
+colnames(scoreTable) = currentData[,1]
 x = barplot(scoreTable,ylab="Score",xaxt="n", las=2, col=darkcols)
-text(cex=1, x=x, y=-1.3, c(currentData[,2],"Jimi"), xpd=TRUE, srt=90)
+text(cex=1, x=x, y=-1.3, c(currentData[,1],"Jimi"), xpd=TRUE, srt=90)
 
 
 ##########
@@ -140,9 +140,9 @@ colorRampFunction = colorRampPalette(brewer.pal(12, "Paired"))
 darkcols <- colorRampFunction(nrow(data)*2)
 # table(wk1Scores,wk2Scores)
 scoreTable = rbind(wk1Scores, wk2Scores, wk3Scores)
-colnames(scoreTable) = currentData[,2]
+colnames(scoreTable) = currentData[,1]
 x = barplot(scoreTable,ylab="Score",xaxt="n", las=2, col=darkcols)
-text(cex=1, x=x, y=-1.3, currentData[,2], xpd=TRUE, srt=90)
+text(cex=1, x=x, y=-1.3, currentData[,1], xpd=TRUE, srt=90)
 
 
 ##########
@@ -167,9 +167,9 @@ colorRampFunction = colorRampPalette(brewer.pal(12, "Paired"))
 darkcols <- colorRampFunction(nrow(data)*2)
 # table(wk1Scores,wk2Scores)
 scoreTable = rbind(wk1Scores, wk2Scores, wk3Scores, wk4Scores)
-colnames(scoreTable) = currentData[,2]
+colnames(scoreTable) = currentData[,1]
 x = barplot(scoreTable,ylab="Score",xaxt="n", las=2, col=darkcols)
-text(cex=1, x=x, y=-1.5, currentData[,2], xpd=TRUE, srt=90)
+text(cex=1, x=x, y=-1.5, currentData[,1], xpd=TRUE, srt=90)
 
 
 ##########
@@ -194,9 +194,9 @@ colorRampFunction = colorRampPalette(brewer.pal(12, "Paired"))
 darkcols <- colorRampFunction(nrow(data)*2)
 # table(wk1Scores,wk2Scores)
 scoreTable = rbind(wk1Scores, wk2Scores, wk3Scores, wk4Scores, wk5Scores)
-colnames(scoreTable) = currentData[,2]
+colnames(scoreTable) = currentData[,1]
 x = barplot(scoreTable,ylab="Score",xaxt="n", las=2, col=darkcols)
-text(cex=1, x=x, y=-2, currentData[,2], xpd=TRUE, srt=90)
+text(cex=1, x=x, y=-2, currentData[,1], xpd=TRUE, srt=90)
 
 
 ##########
@@ -221,9 +221,9 @@ colorRampFunction = colorRampPalette(brewer.pal(12, "Paired"))
 darkcols <- colorRampFunction(nrow(data)*2)
 # table(wk1Scores,wk2Scores)
 scoreTable = rbind(wk1Scores, wk2Scores, wk3Scores, wk4Scores, wk5Scores, wk6Scores)
-colnames(scoreTable) = currentData[,2]
+colnames(scoreTable) = currentData[,1]
 x = barplot(scoreTable,ylab="Score",xaxt="n", las=2, col=darkcols)
-text(cex=1, x=x, y=-1.7, currentData[,2], xpd=TRUE, srt=90)
+text(cex=1, x=x, y=-1.7, currentData[,1], xpd=TRUE, srt=90)
 
 
 ##########
@@ -248,9 +248,9 @@ colorRampFunction = colorRampPalette(brewer.pal(12, "Paired"))
 darkcols <- colorRampFunction(nrow(data)*2)
 # table(wk1Scores,wk2Scores)
 scoreTable = rbind(wk1Scores, wk2Scores, wk3Scores, wk4Scores, wk5Scores, wk6Scores, wk7Scores)
-colnames(scoreTable) = currentData[,2]
+colnames(scoreTable) = currentData[,1]
 x = barplot(scoreTable,ylab="Score",xaxt="n", las=2, col=darkcols, ylim=c(0,20))
-text(cex=1, x=x, y=-2.2, currentData[,2], xpd=TRUE, srt=90)
+text(cex=1, x=x, y=-2.2, currentData[,1], xpd=TRUE, srt=90)
 
 ##########
 ##Week 8##
@@ -275,9 +275,9 @@ colorRampFunction = colorRampPalette(brewer.pal(12, "Paired"))
 darkcols <- colorRampFunction(nrow(data)*2)
 # table(wk1Scores,wk2Scores)
 scoreTable = rbind(wk1Scores, wk2Scores, wk3Scores, wk4Scores, wk5Scores, wk6Scores, wk7Scores, wk8Scores)
-colnames(scoreTable) = currentData[,2]
+colnames(scoreTable) = currentData[,1]
 x = barplot(scoreTable,ylab="Score",xaxt="n", las=2, col=darkcols, ylim=c(0,30))
-text(cex=1, x=x, y=-3.2, currentData[,2], xpd=TRUE, srt=90)
+text(cex=1, x=x, y=-3.2, currentData[,1], xpd=TRUE, srt=90)
 
 
 ##########
@@ -303,9 +303,9 @@ colorRampFunction = colorRampPalette(brewer.pal(12, "Paired"))
 darkcols <- colorRampFunction(nrow(data)*2)
 # table(wk1Scores,wk2Scores)
 scoreTable = rbind(wk1Scores, wk2Scores, wk3Scores, wk4Scores, wk5Scores, wk6Scores, wk7Scores, wk8Scores,wk9Scores)
-colnames(scoreTable) = currentData[,2]
+colnames(scoreTable) = currentData[,1]
 x = barplot(scoreTable,ylab="Score",xaxt="n", las=2, col=darkcols, ylim=c(0,35))
-text(cex=1, x=x, y=-3.7, currentData[,2], xpd=TRUE, srt=90)
+text(cex=1, x=x, y=-3.7, currentData[,1], xpd=TRUE, srt=90)
 
 
 ###########
@@ -331,9 +331,9 @@ colorRampFunction = colorRampPalette(brewer.pal(12, "Paired"))
 darkcols <- colorRampFunction(nrow(data)*2)
 # table(wk1Scores,wk2Scores)
 scoreTable = rbind(wk1Scores, wk2Scores, wk3Scores, wk4Scores, wk5Scores, wk6Scores, wk7Scores, wk8Scores, wk9Scores, wk10Scores)
-colnames(scoreTable) = currentData[,2]
+colnames(scoreTable) = currentData[,1]
 x = barplot(scoreTable,ylab="Score",xaxt="n", las=2, col=darkcols, ylim=c(0,40))
-text(cex=1, x=x, y=-4.3, currentData[,2], xpd=TRUE, srt=90)
+text(cex=1, x=x, y=-4.3, currentData[,1], xpd=TRUE, srt=90)
 
 ###########
 ##Week 11##
@@ -358,9 +358,9 @@ colorRampFunction = colorRampPalette(brewer.pal(12, "Paired"))
 darkcols <- colorRampFunction(nrow(data)*2)
 # table(wk1Scores,wk2Scores)
 scoreTable = rbind(wk1Scores, wk2Scores, wk3Scores, wk4Scores, wk5Scores, wk6Scores, wk7Scores, wk8Scores, wk9Scores, wk10Scores, wk11Scores)
-colnames(scoreTable) = currentData[,2]
+colnames(scoreTable) = currentData[,1]
 x = barplot(scoreTable,ylab="Score",xaxt="n", las=2, col=darkcols, ylim=c(0,50))
-text(cex=1, x=x, y=-5.5, currentData[,2], xpd=TRUE, srt=90)
+text(cex=1, x=x, y=-5.5, currentData[,1], xpd=TRUE, srt=90)
 
 
 ###########
@@ -387,9 +387,9 @@ darkcols <- colorRampFunction(nrow(data)*2)
 # table(wk1Scores,wk2Scores)
 # TODO apply sum by column scoreTotal = sum(wk1Scores, wk2Scores, wk3Scores, wk4Scores, wk5Scores, wk6Scores, wk7Scores, wk8Scores, wk9Scores, wk10Scores,wk11Scores, wk12Scores)
 scoreTable = rbind(wk1Scores, wk2Scores, wk3Scores, wk4Scores, wk5Scores, wk6Scores, wk7Scores, wk8Scores, wk9Scores, wk10Scores, wk11Scores, wk12Scores)
-colnames(scoreTable) = currentData[,2]
+colnames(scoreTable) = currentData[,1]
 x = barplot(scoreTable,ylab="Score",xaxt="n", las=2, col=darkcols, ylim=c(0,50))
-text(cex=1, x=x, y=-5.7, currentData[,2], xpd=TRUE, srt=90)
+text(cex=1, x=x, y=-5.7, currentData[,1], xpd=TRUE, srt=90)
 
 ######################
 ##Week 13 and finale##
@@ -415,9 +415,9 @@ darkcols <- colorRampFunction(nrow(data)*2)
 # table(wk1Scores,wk2Scores)
 # TODO apply sum by column scoreTotal = sum(wk1Scores, wk2Scores, wk3Scores, wk4Scores, wk5Scores, wk6Scores, wk7Scores, wk8Scores, wk9Scores, wk10Scores,wk11Scores, wk12Scores)
 scoreTable = rbind(wk1Scores, wk2Scores, wk3Scores, wk4Scores, wk5Scores, wk6Scores, wk7Scores, wk8Scores, wk9Scores, wk10Scores, wk11Scores, wk12Scores)
-colnames(scoreTable) = currentData[,2]
+colnames(scoreTable) = currentData[,1]
 x = barplot(scoreTable,ylab="Score",xaxt="n", las=2, col=darkcols, ylim=c(0,50))
-text(cex=1, x=x, y=-5.7, currentData[,2], xpd=TRUE, srt=90)
+text(cex=1, x=x, y=-5.7, currentData[,1], xpd=TRUE, srt=90)
 
 ##Dynamic Plots##
 # library(tidyverse)
