@@ -67,17 +67,18 @@ The relative order never changes — Queen A remains at #1, Queen B at #2, etc. 
 
 ## Base Scoring System
 
-### Standard Point Values by Ranking Position
+### Weekly Points Configuration
 
-| Position in Your Ranking | Scenario | Points |
+| Configuration Field | What It Represents | Default Points |
 |---|---|---|
-| **1st** | Queen you ranked #1 had the most wins/won | 10 points |
-| **2nd** | Queen you ranked #2 had the most wins/won | 7 points |
-| **3rd** | Queen you ranked #3 had the most wins/won | 5 points |
-| **4th** | Queen you ranked #4 had the most wins/won | 3 points |
-| **5th+** | Queen you ranked #5 or lower had the most wins/won | 1 point |
+| `loser_eliminated` | Correctly predict which queen is eliminated (bottom 1) | 3 |
+| `loser_non_double_save` | Predict queen in bottom (normal case, not eliminated) | 3 |
+| `loser_double_save` | Predict queen in bottom when both are saved (no elimination) | 1 |
+| `winner` | Correctly predict the winning queen (top 1) | 2 |
+| `bottom_placement` | Predict other queens in bottom group (not eliminated) | 1 |
+| `top_placement` | Predict other queens in top group (not winner) | 1 |
 
-**Note:** Point values can be customized by your group based on preference. The key concept is that having the correct queen in a higher ranking position earns more points.
+**Note:** These values define how points are awarded each week when calculating participant scores. The `SCORING_CONFIG` can be customized to adjust point weights if your group prefers to emphasize different aspects of prediction accuracy.
 
 ---
 
