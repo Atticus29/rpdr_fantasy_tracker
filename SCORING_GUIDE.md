@@ -63,17 +63,25 @@ Rank | Participant: Alice
 
 The relative order never changes — Queen A remains at #1, Queen B at #2, etc. Eliminated queens are simply removed from view.
 
+---
+
+## Base Scoring System
+
+### Standard Point Values by Ranking Position
+
+| Position in Your Ranking | Scenario | Points |
+|---|---|---|
+| **1st** | Queen you ranked #1 had the most wins/won | 10 points |
+| **2nd** | Queen you ranked #2 had the most wins/won | 7 points |
+| **3rd** | Queen you ranked #3 had the most wins/won | 5 points |
+| **4th** | Queen you ranked #4 had the most wins/won | 3 points |
+| **5th+** | Queen you ranked #5 or lower had the most wins/won | 1 point |
+
+**Note:** Point values can be customized by your group based on preference. The key concept is that having the correct queen in a higher ranking position earns more points.
+
+---
 
 ## Understanding the System
-
-SCORING_CONFIG <- list(
-  loser_eliminated = 3,       # Points for correctly predicting eliminated queen
-  loser_non_double_save = 3,  # Points for predicting queen in bottom (normal)
-  loser_double_save = 1,      # Points for predicting queen in bottom (double save)
-  winner = 2,                 # Points for correctly predicting winner
-  bottom_placement = 1,       # Points for other queens in bottom
-  top_placement = 1           # Points for other queens in top
-)
 
 ### Why This System Works
 
